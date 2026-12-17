@@ -2673,13 +2673,13 @@
 
     <div id="blessingEditorialBlock">
       <div class="bless-mask-row">
-        <span class="bless-mask-inner bless-eyebrow" id="blessingEyebrow">WINTER SOFT-BODY EDITION</span>
+        <span class="bless-mask-inner bless-eyebrow" id="blessingEyebrow">SINCE 2025.03.31</span>
       </div>
       <div class="bless-mask-row">
         <h2 class="bless-mask-inner bless-headline">圣诞快乐</h2>
       </div>
       <div class="bless-mask-row">
-        <p class="bless-mask-inner bless-poem-line i18n-crossfade" id="blessingLine1">愿这一季松烟与暖金落满枝头</p>
+        <p class="bless-mask-inner bless-poem-line i18n-crossfade" id="blessingLine1">我们相识于 2025 年 3 月 31 日</p>
       </div>
       <div class="bless-mask-row">
         <p class="bless-mask-inner bless-poem-line i18n-crossfade" id="blessingLine2">～BB</p>
@@ -7711,11 +7711,25 @@
       const langToggleGlyphEl   = document.getElementById('langToggleGlyph');
       const githubWhisperTextEl = document.getElementById('githubWhisperText');
 
+      // Count local calendar days; UTC date arithmetic avoids daylight-saving offsets.
+      const acquaintanceStart = { year: 2025, month: 3, day: 31 };
+      function acquaintanceDays(now = new Date()) {
+        const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        const start = Date.UTC(acquaintanceStart.year, acquaintanceStart.month - 1, acquaintanceStart.day);
+        return Math.max(0, Math.floor((today - start) / 86400000));
+      }
+      function updateAcquaintanceCounter() {
+        if (blessingLine1El) blessingLine1El.textContent = `我们已经认识了 ${acquaintanceDays()} 天`;
+      }
+      updateAcquaintanceCounter();
+      setInterval(updateAcquaintanceCounter, 1000);
+      document.addEventListener('visibilitychange', updateAcquaintanceCounter);
+
       function syncBlessingCopyToGlaze() {
         const langPack = GLAZE_BLESSINGS_I18N[currentLang] || GLAZE_BLESSINGS_I18N.zh;
         const meta = langPack[state.glazeEdition] || langPack.classic;
-        if (blessingEyebrowEl) blessingEyebrowEl.textContent = meta.eyebrow;
-        if (blessingLine1El) blessingLine1El.textContent = meta.line1;
+        if (blessingEyebrowEl) blessingEyebrowEl.textContent = 'SINCE 2025.03.31';
+        updateAcquaintanceCounter();
         if (blessingLine2El) blessingLine2El.textContent = '～BB';
         if (cardGlazeWhisperEl) cardGlazeWhisperEl.textContent = meta.label;
       }
