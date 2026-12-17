@@ -2644,9 +2644,20 @@
             <span class="card-foil-rule" aria-hidden="true"></span>
           </div>
 
-          <div id="cardCameoWindow" role="button" tabindex="0" aria-label="Interactive Mochi Frog Cameo" data-tip="轻触麻薯青蛙切换釉色 · Tap Mochi">
-            <span id="cardGlazeWhisper">原味奶黄釉</span>
-            <canvas id="cardCameoFrogCanvas" width="450" height="460"></canvas>
+          <div id="cardCameoWindow" style="cursor:default">
+            <svg viewBox="0 0 150 180" width="150" height="180" role="img" aria-label="圣诞树" style="max-width:100%;height:100%">
+              <defs>
+                <linearGradient id="cardTreeGreen" x2="1" y2="1"><stop stop-color="#3c9969"/><stop offset="1" stop-color="#0a382a"/></linearGradient>
+                <linearGradient id="cardTreeGold" x2="1" y2="1"><stop stop-color="#fff4bc"/><stop offset="1" stop-color="#c79238"/></linearGradient>
+              </defs>
+              <ellipse cx="75" cy="164" rx="48" ry="7" fill="#e8d8ad" opacity=".12"/>
+              <path d="M68 143h14v21H68z" fill="#805338"/>
+              <path d="M75 35L44 82h15L32 117h18L20 151Q75 169 130 151l-30-34h18L91 82h15z" fill="url(#cardTreeGreen)" stroke="#75a57b" stroke-opacity=".35"/>
+              <path d="M57 69q19 13 37 5M48 98q26 16 53 6M36 130q39 21 78 6" fill="none" stroke="url(#cardTreeGold)" stroke-width="2" stroke-linecap="round"/>
+              <g fill="#b93b36" stroke="#efb19a" stroke-width=".7"><circle cx="63" cy="83" r="4"/><circle cx="91" cy="114" r="4.5"/><circle cx="47" cy="140" r="5"/><circle cx="101" cy="147" r="4"/></g>
+              <g fill="url(#cardTreeGold)"><circle cx="84" cy="88" r="3"/><circle cx="59" cy="115" r="3.5"/><circle cx="77" cy="143" r="4"/><path d="M75 17l3.5 10.5h11L80.5 34 84 44.5 75 38l-9 6.5L69.5 34l-9-6.5h11z"/></g>
+              <g fill="#fff3cc"><circle cx="76" cy="61" r="1.5"/><circle cx="73" cy="103" r="1.5"/><circle cx="41" cy="128" r="1.5"/><circle cx="111" cy="139" r="1.5"/></g>
+            </svg>
           </div>
 
           <div class="card-seal-cluster">
@@ -7844,7 +7855,7 @@
       }
 
       // Cameo Mochi Frog Easter Egg: Tap before unsealing to hop, squeak & cycle Haute Glaze!
-      if (cardCameoWindowEl) {
+      if (cardCameoWindowEl && cardCameoCanvas) {
         cardCameoWindowEl.addEventListener('click', (e) => {
           e.stopPropagation();
           if (introCeremony.phase !== 'card') return;
