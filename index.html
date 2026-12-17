@@ -7719,7 +7719,7 @@
         return Math.max(0, Math.floor((today - start) / 86400000));
       }
       function updateAcquaintanceCounter() {
-        if (blessingLine1El) blessingLine1El.textContent = `我们已经认识了 ${acquaintanceDays()} 天`;
+        if (blessingLine1El) blessingLine1El.textContent = `相识的第 ${acquaintanceDays() + 1} 天`;
       }
       updateAcquaintanceCounter();
       setInterval(updateAcquaintanceCounter, 1000);
